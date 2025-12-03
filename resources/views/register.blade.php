@@ -1,0 +1,87 @@
+@extends('layouts/master')
+@section('title','Register Page')
+@section('content')
+<div class="login-form">
+    <form action="{{route('register')}}" method="post">
+        @csrf
+        @error('term')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Username</label>
+            <input class="au-input au-input--full" type="text" name="name" placeholder="Username">
+        </div>
+        @error('name')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input class="au-input au-input--full" type="email" name="email" placeholder="Email">
+        </div>
+        @error('email')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Phone</label>
+            <input class="au-input au-input--full" type="number" name="phone" placeholder="09-XXXXXX">
+        </div>
+        @error('phone')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" class="form-control">
+                <option value="">
+                    Choose your gender....
+                </option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            @error('gender')
+            <small class="text-danger">{{$message}}</small>
+            @enderror
+        </div>
+
+
+        <div class="form-group">
+            <label>Address</label>
+            <input class="au-input au-input--full" type="text" name="address" placeholder="Address">
+        </div>
+        @error('address')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Password</label>
+            <input class="au-input au-input--full" type="password" name="password" placeholder="Password">
+        </div>
+        @error('password')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+        <div class="form-group">
+            <label>Password</label>
+            <input class="au-input au-input--full" type="password" name="password_confirmation" placeholder="Confirm Password">
+        </div>
+        @error('password_confirmation')
+        <small class="text-danger">{{$message}}</small>
+        @enderror
+
+     <button class="au-btn au-btn--block au-btn--dark m-b-20" type="submit" style="background-color: #333; border: none; color: white;  border-radius: 10px; font-size: 18px; font-weight: bold;">
+    Register
+</button>
+
+    </form>
+    <div style="margin-top: -20px;" class="register-link">
+        <p>
+            Already have account?
+            <a href="{{route('auth#loginPage')}}">Sign In</a>
+        </p>
+    </div>
+</div>
+@endsection
+
